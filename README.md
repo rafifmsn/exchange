@@ -6,17 +6,26 @@
   <a href="https://github.com/rafifmsn/exchange/actions/workflows/ci.yml">
     <img src="https://github.com/rafifmsn/exchange/actions/workflows/ci.yml/badge.svg" alt="CI Build Status" />
   </a>
-  <a href="https://github.com/rafifmsn/exchange/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/rafifmsn/exchange" alt="License" />
-  </a>
   <a href="http://tencentcloud.com">
     <img src="https://img.shields.io/badge/built%20with-Tencent%20Cloud-116abd.svg" alt="Tencent Cloud" />
+  </a>
+  <a href="https://github.com/rafifmsn/exchange/blob/main/LICENSE">
+    <img src="https://img.shields.io/github/license/rafifmsn/exchange" alt="License" />
   </a>
 </p>
 
 <p align="center">An ultra-low latency currency converter and real-time exchange rates dashboard. This project is opinionated and specifically architected to run on Tencent Cloud EdgeOne (Pages, Serverless Edge Functions, and Edge KV).</p>
 
-## Project Overview
+<p align="center">
+  <a href="#overview">Overview</a> ·
+  <a href="#commands">Commands</a> ·
+  <a href="#structure">Structure</a> ·
+  <a href="#api">API</a> ·
+  <a href="#deployment">Deployment</a> ·
+  <a href="#benchmarks">Benchmarks</a>
+</p>
+
+## Overview
 
 * **Bi-directional Converter:** Instantly converts amounts between 19 major global currencies.
 * **Exchange Rates Matrix:** An interactive rates table with local search filtering and base-currency swapping.
@@ -24,7 +33,7 @@
 * **Edge Function Backend:** A serverless edge function `/api/rates` that caches data in CDN POP memory (L1) and Edge KV (L2) to prevent rate-limiting the upstream data provider.
 * **Resilient Fallback:** Automatically falls back directly to the public Frankfurter API if the Edge backend is down or unreachable.
 
-## CLI Commands
+## Commands
 
 This project uses **pnpm** for package management.
 
@@ -53,7 +62,7 @@ Locally preview the built static pages:
 pnpm preview
 ```
 
-## Project Structure
+## Structure
 
 ```text
 ├── edge-functions/          # Edge Function backend routes
@@ -82,7 +91,7 @@ pnpm preview
 └── tsconfig.json            # TypeScript configuration compiler
 ```
 
-## API Endpoints Reference
+## API
 
 ### Get Exchange Rates Matrix
 * **Method**: `GET`
@@ -118,11 +127,11 @@ pnpm preview
   { "error": "Forbidden" }
   ```
 
-## Cloud Setup & Deployment
+## Deployment
 
 For details on how to deploy this project, configure the Layer 1 CDN POP Caching, bind the Layer 2 Edge KV Store, or manage caching topologies via environment switches, please refer to the [Cloud Setup & Deployment Guide](./docs/deployment.md).
 
-## Performance & Latency Benchmarks
+## Benchmarks
 
 The application features an automated global benchmarking tool powered by the [Globalping API](https://globalping.io). It measures latencies, DNS lookups, TCP/TLS handshakes, and TTFB from diverse regions around the world.
 
